@@ -1,0 +1,96 @@
+/* Shared archival palette. View-specific styles and typography remain in each page. */
+:root {
+  --paper: #f7f4ec;
+  --panel: #ede8dc;
+  --sheet: #fffdf7;
+  --ink: #252722;
+  --muted: #5d5d53;
+  --rule: #cdc6b8;
+  --accent: #91422f;
+  --focus: #252722;
+  --land: #ebe6d9;
+  --press: #d9d3c2;
+  --county: #cbc4b5;
+  --state: #958f80;
+  --s1: #425b7a;
+  --s2: #9b4933;
+  --s3: #39766d;
+  --hl: #e8d297;
+  --tint: #d8bd7c;
+  --other: #938e82;
+  --k0: #425b7a;
+  --k1: #9b4933;
+  --k2: #39766d;
+  --k3: #987020;
+  --k4: #9a5b74;
+  --k5: #587145;
+  --k6: #725f91;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1c1b18; --panel: #292722; --sheet: #302e28;
+    --ink: #eee9dc; --muted: #bcb5a8; --rule: #514c42; --accent: #e3a18a; --focus: #eee9dc;
+    --land: #302e27; --press: #454033; --county: #565044; --state: #938b7d;
+    --s1: #a5b9d0; --s2: #e2a08a; --s3: #87bbb0; --hl: #786334;
+    --tint: #a88b50; --other: #a8a094;
+    --k0: #a5b9d0; --k1: #e2a08a; --k2: #87bbb0; --k3: #d5b477;
+    --k4: #d6a4b7; --k5: #adbe96; --k6: #bcb0d4;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1c1b18; --panel: #292722; --sheet: #302e28;
+  --ink: #eee9dc; --muted: #bcb5a8; --rule: #514c42; --accent: #e3a18a; --focus: #eee9dc;
+  --land: #302e27; --press: #454033; --county: #565044; --state: #938b7d;
+  --s1: #a5b9d0; --s2: #e2a08a; --s3: #87bbb0; --hl: #786334;
+  --tint: #a88b50; --other: #a8a094;
+  --k0: #a5b9d0; --k1: #e2a08a; --k2: #87bbb0; --k3: #d5b477;
+  --k4: #d6a4b7; --k5: #adbe96; --k6: #bcb0d4;
+}
+
+/* Atlas controls and the selected case. */
+.filters { display:flex; flex-wrap:wrap; align-items:end; gap:10px 12px; font:500 13px/1.3 var(--ui); }
+.filters label { display:grid; gap:4px; color:var(--muted); }
+.filters label.grow { flex:1 1 190px; }
+.filters label[hidden] { display:none; }
+.filters input, .filters select, .filters button { min-height:38px; border:1px solid var(--rule); background:var(--sheet); color:var(--ink); padding:7px 9px; font:inherit; }
+.filters input { width:100%; }
+.filters button { cursor:pointer; }
+.filters :is(input, select, button):focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+#filter-count { color:var(--muted); padding-bottom:9px; }
+.mk.selected circle[data-r] { filter:drop-shadow(0 0 2px var(--ink)); stroke:var(--ink); stroke-width:2.5; }
+@media (max-width:600px) { .filters label:first-child { flex-basis:100%; } }
+
+/* Keep the introductory text and map compact on laptop-height screens. */
+.dek { max-width: none; }
+@media (min-width:1041px) {
+  .map { width:min(100%, max(400px, calc((100vh - 315px) * 1.5936))); justify-self:center; }
+}
+
+/* year switcher (assets/site.js) */
+.years { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font: 500 13.5px/1.3 var(--ui, system-ui, sans-serif); color: var(--muted); }
+.years:empty { display: none; }
+.years .lbl { text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; }
+.years a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.years a[href]:hover { border-bottom-color: currentColor; }
+.years a[aria-current] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+
+/* Contesting the Screen: final-outcome colours (atlas marks, reader chips). Favourable outcomes are greens and gold,
+   shown outcomes warm, unknown grey. */
+:root {
+  --o-prevented: #2f6b47; --o-stopped: #2f8a86; --o-cut: #987020; --o-delayed: #6f8a3a;
+  --o-reversal: #c4672a; --o-shown: #9b3a33; --o-unknown: #8f8a80;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --o-prevented: #7fc49b; --o-stopped: #6ec6c0; --o-cut: #d5b477; --o-delayed: #b5c98a;
+    --o-reversal: #eba071; --o-shown: #e5928a; --o-unknown: #a8a094;
+  }
+}
+:root[data-theme="dark"] {
+  --o-prevented: #7fc49b; --o-stopped: #6ec6c0; --o-cut: #d5b477; --o-delayed: #b5c98a;
+  --o-reversal: #eba071; --o-shown: #e5928a; --o-unknown: #a8a094;
+}
+.sq{width:11px;height:11px;display:inline-block;border:2px solid var(--muted);flex:none}
+.status-banner{font:14.5px/1.45 var(--ui);background:var(--sheet);border-left:3px solid var(--accent);padding:9px 12px;margin:10px 0 14px;max-width:68ch}
+.status-banner a{color:var(--accent)}
+.filters select{max-width:100%}
