@@ -101,4 +101,9 @@ cd ~/GitHub/dangerouspress-screen && python3 scripts/import_export.py && python3
 
 ## Status
 
-Local only: no remote, nothing pushed. The dossiers are drafts written by research agents, and outcomes were audited by agents; no dossier has had full human review.
+Published: https://nealcaren.github.io/dangerouspress-screen/ (GitHub Pages from `main`, repo github.com/nealcaren/dangerouspress-screen).
+
+
+## Counts (2026-11-29, after stage 2)
+
+342 campaign dossiers (328 on the map), 4,428 sources, 15,257 citations, 2,811 clippings: 1,747 Black-press (Dangerous Press scans) and 1,064 white-press (LoC scans: 390 by American Stories boxes, 671 by ALTO quote match, 3 by keyword fallback). 33 white-press sources failed (12 image errors, 11 empty regions, 10 ALTO not fetched) and keep their text; The Crisis and NAACP reports have no LoC page. Reader images: 233 MB.
