@@ -1,7 +1,7 @@
 {
  "schema_version": "2-screen",
- "export_id": "campaigns-20261129010009",
- "generated_at": "2026-11-29T01:00:09.337350+00:00",
+ "export_id": "campaigns-20261129011646",
+ "generated_at": "2026-11-29T01:16:46.042452+00:00",
  "year": "campaigns",
  "label": "1905–1917",
  "atlas_title": "Contesting the Screen",
@@ -29,7 +29,7 @@
    "1915-17": 265
   },
   "on_map": 328,
-  "clippings": 1711,
+  "clippings": 1747,
   "pending": 1099,
   "sources": 4428,
   "final_codes": 282
