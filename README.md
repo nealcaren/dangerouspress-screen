@@ -27,7 +27,7 @@ campaigns/                      # THE EXPORT (replaced whole on import; do not e
   reader/index.html             # reader shell (build_site.py)
   cases/<id>.json               # {id, atlas: {text}, reader: full record}
   reader/text/tNN.json          # source texts, 16 shards keyed by case id then source key
-  reader/img/<case>__<key>.jpg  # Black-press clippings
+  reader/img/<case>__<key>.jpg  # clippings: Black press (Dangerous Press scans) and white press / LoC (LoC scans)
 docs/rvweb-data-export-spec.md  # the rvweb contract this follows (copy)
 ```
 
@@ -68,18 +68,36 @@ python3 -m http.server 8000                         # http://localhost:8000/ (th
 - **On the map:** 328 dossiers. 14 are not mapped: national (`state-us-*`), Hawaii, Havana and Windsor. Suffolk, Va. (Nansemond County, absent from the AHCB 1910 file) sits at the Virginia state point, with a note.
 - **Sources and citations:** 4,428 sources and 15,257 citations, all resolving.
 - **Final audited codes:** 282 cases, with final ruling text on 38.
-- **Clippings:** 1,711 numbered Black-press clippings (at most 10 per case), cut from 1,924 successful crops out of 1,998 candidates. The 74 failures are page scans missing from pages.dangerouspress.org (HTTP 404), mostly the *Chicago Broad Ax*. Those sources show their text instead.
-- **Pending sources:** 1,099 numbered sources with no clipping yet (at most 5 per case: white press, and Black papers held only at LoC such as the *Kansas City Sun* and *Denver Star*). They show their text, a "clipping pending" note and a Chronicling America link. Whole-page LoC OCR is cut to windows around the quoted passages. Sources that are not numbered still open in the desk with their text.
+- **Clippings:** 1,747 numbered Black-press clippings (at most 10 per case; 1,711 before the *Broad Ax* page-server fix), cut from the Dangerous Press scans. Failures are page scans missing from pages.dangerouspress.org (HTTP 404); those sources show their text instead. White-press / LoC clippings (stage 2, below): 31 in this export, from the pilot; the full run is in progress and the count will be updated when it is imported.
+- **Pending sources:** 1,068 numbered sources still without a clipping (of 1,099; at most 5 per case: white press, and Black papers held only at LoC such as the *Kansas City Sun* and *Denver Star*). They show their text, a "clipping pending" note and a Chronicling America link. Whole-page LoC OCR is cut to windows around the quoted passages. Sources that are not numbered still open in the desk with their text.
 - **Validator:** 0 errors. 229 warnings are `linked_cases` IDs that have no dossier (fight IDs from the gate files); they show as plain text. Two sources (The Crisis, an NAACP annual report) have no page link.
 
-## Stage 2: white-press clippings
+## Stage 2: white-press clippings (LoC page scans)
 
-These need the RV tools `scripts/events/writeups/white_clips.py` and `white_trim.py` (in `dangerouspress-racialviolence` on office). Copy them into boan the same way `47_site_clips.py` was copied; do not modify the RV repo.
+Every numbered "pending" source (white press, and Black papers held only at LoC: 1,097 sources on 886 pages; two non-LoC sources, *The Crisis* and an NAACP report, have no page) gets a clipping cut from its Library of Congress page scan by `boan/scripts/49_white_clips.py` on office. It adapts the RV tools (`white_clips.py`, `white_trim.py`, `longleaf/clip_specs.py` and as-reocr `gated/crop.py`, copied into `boan/scripts/white_clips/`; the RV repos are unchanged). The export gives such a source `img` and drops `pending`; the reader then shows the clipping with the OCR text in a `<details>` element.
 
-1. **Job list.** Extend `46_site_export.py --jobs` with a white job file: every numbered `pending` source, with its LoC identifiers (lccn, date, ed, seq, parsed from the source `id` or the text header URL, as `url_of()` already does), its quotes and the saved text. American Stories article IDs (`snXXXX/date/pN/aN`, 707 sources) map to the LoC page `seq-N`.
-2. **Fetch and cut, on office or Longleaf, never the laptop.** LoC page images and word coordinates (ALTO) come from chroniclingamerica.loc.gov or loc.gov, which rate-limit hard. Run single-threaded with a delay and backoff, cache every page, and expect roughly 1,100 pages (about 1,876 white sources in all if every source gets a clipping). Longleaf suits a long, throttled job: put the cache in `/work`.
-3. **Output.** Write `clips_white/clips.json` and `img/` in the same shape as the Black-press clips. Then, in `46_site_export.py`, give `pending` sources an `img` when a white clipping exists, keeping the text in a `<details>` element as the reader already does for Black-press clippings. The reader needs no change beyond dropping the pending note when `img` is set, which `reader.js` already does: `img` takes precedence.
-4. **Images.** These are 141 MB now and will grow. Before publishing on GitHub Pages, consider rvweb's `scripts/r2_images.py` approach: upload to the pages.dangerouspress.org R2 bucket under a new prefix and rewrite `img` to full URLs.
+How the item is found on the scan:
+
+- **American Stories article ids** (`snXXXX/date/pN/aN`, 395 sources): AS's own boxes for the article, looked up on Longleaf by `clip_specs.py` in an srun job, as RV does. Where the bulk GLM re-read already cut the pieces they come back from Longleaf and no scan is downloaded. A tall clipping that is a column of briefs is trimmed to the paragraphs holding the quote by `white_trim.py` (Apple Vision OCR on office).
+- **Whole LoC pages** (`loc_film.sqlite` pids, 702 sources, plus AS ids without boxes): the page's ALTO file (LoC OCR with word coordinates; `chroniclingamerica.loc.gov/lccn/<lccn>/<date>/ed-N/seq-N/ocr.xml` redirects to tile.loc.gov storage, and when it 404s the loc.gov resource JSON names the file). Each quote is aligned on the ALTO text (rapidfuzz, cutoff 80; head and tail of a long quote). The clipping is the column region around the matched lines: the ALTO text blocks holding them (clamped to the hit lines ± 8 lines, snapped to line edges, when a block is a whole column), plus a headline block set just above. Quotes in different columns or far apart become separate pieces stacked in reading order. The saved source text is this same LoC OCR, so quotes match closely and the match itself checks that the right page was fetched. A source with no matching quote gets the block with the most film-word hits (`how: alto-keyword`). This beats AS boxes for these pages because the pid names a page, not an article, and AS page numbers do not reliably map to LoC seq numbers.
+
+LoC limits requests per public IP: one fetch process at a time (a lock file; the RV clip lock is also taken, shared, when present), 0.5 storage requests/s, 0.25/s for page links, and a 65-minute pause on any 429 (the RV limiter). ALTO files are cached gzipped; each JP2 is decoded at about 3,600 px high, cut and deleted. Masters (900 px, q85) stay in `~/screen_build/white/masters`; the site copy is 640 px wide, q70, as RV publishes (about 100 KB each, so roughly 110 MB for all of them).
+
+```sh
+cd ~/GitHub/dangerouspress-culture/boan
+python3 scripts/46_site_export.py --jobs                    # also writes data/site_export/white_jobs.json
+rsync -a scripts/49_white_clips.py scripts/white_clips office:screen_build/
+scp data/site_export/white_jobs.json office:screen_build/white/
+ssh office 'cd ~/screen_build && export PATH=$HOME/.local/bin:$PATH && uv run 49_white_clips.py specs white'   # AS boxes (Longleaf srun)
+ssh office 'cd ~/screen_build && export PATH=$HOME/.local/bin:$PATH && nohup uv run 49_white_clips.py run white > white/run.log 2>&1 &'
+ssh office 'tail -3 ~/screen_build/white/run.log'           # progress (~12 s a page)
+ssh office 'cd ~/screen_build && ~/.local/bin/uv run 49_white_clips.py status white'
+rsync -a office:screen_build/white/out/ data/site_export/clips_white/
+python3 scripts/46_site_export.py                           # pending sources with a clipping get img
+cd ~/GitHub/dangerouspress-screen && python3 scripts/import_export.py && python3 scripts/check_pages.py
+```
+
+`run` is resumable: it skips sources already clipped or already failed and saves `out/clips.json` after every page; `--retry` retries the failures, `--limit N` runs a pilot, `--only <case or source id>` reruns one. Results carry `how` (`as`, `as-bulk`, `+trim`, `alto-quote`, `alto-keyword`) and `err` for failures. Images could later move to the pages.dangerouspress.org R2 bucket (rvweb's `scripts/r2_images.py`) if the repo grows too large.
 
 ## Status
 

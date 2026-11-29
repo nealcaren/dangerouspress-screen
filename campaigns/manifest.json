@@ -1,13 +1,13 @@
 {
  "schema_version": "2-screen",
- "export_id": "campaigns-20261129011646",
- "generated_at": "2026-11-29T01:16:46.042452+00:00",
+ "export_id": "campaigns-20261129014210",
+ "generated_at": "2026-11-29T01:42:10.530750+00:00",
  "year": "campaigns",
  "label": "1905–1917",
  "atlas_title": "Contesting the Screen",
  "reader_title": "Contesting the Screen: case dossiers",
  "atlas_dek": "<p class=\"dek\">Every city and state campaign we have found against race-degrading plays and films: <i>The Clansman</i> on stage, 1905–1910 (77 cases), and <i>The Birth of a Nation</i>, <i>The Nigger</i> and other films, 1915–1917 (265). <span id=\"n\"></span> dossiers in all, 277 of them counted cases; duplicates, redated, uncontested and out-of-scope dossiers are drawn as rings. Each case sits at its 1910 county (state-level campaigns at the state). Colour shows the final outcome. Drafts: dossiers by research agents, outcomes audited by agents; no entry has had full human review.</p>",
- "reader_intro": "<p>342 dossiers on campaigns against race-degrading plays and films, 1905–1917, reconstructed from the Black press (the Dangerous Press corpus) and white newspapers (Chronicling America). Each dossier gives the story with its citations, a timeline, the coded outcome and, where an audit was run, the final audited codes. Black-press clippings are cut from the page scans; white-press sources show their text for now (clippings pending). Flagged dossiers (duplicates, redated, uncontested, not a case, out of scope) are kept and marked. Drafts: no dossier has had full human review.</p>",
+ "reader_intro": "<p>342 dossiers on campaigns against race-degrading plays and films, 1905–1917, reconstructed from the Black press (the Dangerous Press corpus) and white newspapers (Chronicling America). Each dossier gives the story with its citations, a timeline, the coded outcome and, where an audit was run, the final audited codes. Black-press clippings are cut from the Dangerous Press page scans, white-press clippings from Library of Congress page scans; sources not yet clipped show their text. Flagged dossiers (duplicates, redated, uncontested, not a case, out of scope) are kept and marked. Drafts: no dossier has had full human review.</p>",
  "atlas_count": 328,
  "reader_count": 342,
  "counts": {
@@ -30,7 +30,8 @@
   },
   "on_map": 328,
   "clippings": 1747,
-  "pending": 1099,
+  "white_clippings": 31,
+  "pending": 1068,
   "sources": 4428,
   "final_codes": 282
  },
