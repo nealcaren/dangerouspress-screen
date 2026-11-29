@@ -68,7 +68,7 @@ python3 -m http.server 8000                         # http://localhost:8000/ (th
 - **On the map:** 328 dossiers. 14 are not mapped: national (`state-us-*`), Hawaii, Havana and Windsor. Suffolk, Va. (Nansemond County, absent from the AHCB 1910 file) sits at the Virginia state point, with a note.
 - **Sources and citations:** 4,428 sources and 15,257 citations, all resolving.
 - **Final audited codes:** 282 cases, with final ruling text on 38.
-- **Clippings:** 1,747 numbered Black-press clippings (at most 10 per case; 1,711 before the *Broad Ax* page-server fix), cut from the Dangerous Press scans. Failures are page scans missing from pages.dangerouspress.org (HTTP 404); those sources show their text instead. White-press / LoC clippings (stage 2, below): 31 in this export, from the pilot; the full run is in progress and the count will be updated when it is imported.
+- **Clippings:** 1,747 numbered Black-press clippings (at most 10 per case; 1,711 before the *Broad Ax* page-server fix), cut from the Dangerous Press scans. Failures are page scans missing from pages.dangerouspress.org (HTTP 404); those sources show their text instead. White-press / LoC clippings (stage 2, below): 1,064, cut from LoC page scans (counts at the end of this file).
 - **Pending sources:** 1,068 numbered sources still without a clipping (of 1,099; at most 5 per case: white press, and Black papers held only at LoC such as the *Kansas City Sun* and *Denver Star*). They show their text, a "clipping pending" note and a Chronicling America link. Whole-page LoC OCR is cut to windows around the quoted passages. Sources that are not numbered still open in the desk with their text.
 - **Validator:** 0 errors. 229 warnings are `linked_cases` IDs that have no dossier (fight IDs from the gate files); they show as plain text. Two sources (The Crisis, an NAACP annual report) have no page link.
 
@@ -101,7 +101,7 @@ cd ~/GitHub/dangerouspress-screen && python3 scripts/import_export.py && python3
 
 ## Status
 
-Published: https://nealcaren.github.io/dangerouspress-screen/ (GitHub Pages from `main`, repo github.com/nealcaren/dangerouspress-screen).
+Published: https://nealcaren.github.io/dangerouspress-screen/ (GitHub Pages from `main`, repo github.com/nealcaren/dangerouspress-screen). The dossiers are drafts written by research agents, and outcomes were audited by agents; no dossier has had full human review.
 
 
 ## Counts (2026-11-29, after stage 2)
